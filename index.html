@@ -1,10 +1,414 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a2b"><title>Уравнения — от простого к сложному</title><style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7fb;color:#142033;font:15px/1.65 Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8daafa;outline-offset:3px}.shell{max-width:1120px;padding:0 28px;margin:auto}.top{background:#111a2b;color:white;overflow:hidden}.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff24;font-weight:800;letter-spacing:.06em;font-size:12px}.bar small{font-weight:500;opacity:.65}.dot{display:inline-block;background:#9bfaaf;border-radius:50%;width:9px;height:9px;margin-right:10px}.hero{padding:68px 0 75px}.kicker{color:#9bfaaf;font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,70px);line-height:1.09;letter-spacing:-.055em;margin:19px 0}.hero h1 span{color:#b3c6ff}.hero p{max-width:670px;color:#bdc8d8;font-size:16px}.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.pills span{border:1px solid #ffffff23;background:#ffffff0b;padding:7px 14px;border-radius:30px;font-size:12px}.layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:43px;padding-top:51px;padding-bottom:90px}aside{position:sticky;top:24px;align-self:start}aside h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a8799}aside a{display:block;padding:13px;border-radius:11px;font-size:13px;font-weight:700}aside a:hover{background:#e8edf5}.progress{border:1px solid #dfe4ed;background:white;padding:17px;border-radius:15px;margin-top:23px;font-size:13px;font-weight:800}.track{background:#e9edf4;border-radius:20px;height:8px;overflow:hidden;margin-top:12px}.fill{height:100%;width:0;background:#41a06f;transition:width .25s}.level{--c:#536fe5;--p:#edf1ff;scroll-margin-top:25px;margin-bottom:75px}.lvlhead{display:flex;align-items:center;gap:16px;margin-bottom:15px}.num{width:55px;height:55px;border-radius:15px;background:var(--p);color:var(--c);display:grid;place-items:center;font-size:22px;font-weight:800}.tag{color:var(--c);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;margin:0}h3{font-size:19px;letter-spacing:-.03em}.desc{margin:0 0 23px;color:#667388}.worked{background:white;border:1px solid #dfe4ed;border-radius:19px;overflow:hidden;box-shadow:0 14px 35px #192c4208}.workedtop{background:var(--p);padding:21px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.workedtop b{font-size:12px;color:var(--c);letter-spacing:.09em}.eq{font:600 23px Consolas,monospace}.steps{padding:26px 28px 4px}.step{display:flex;gap:15px;margin-bottom:26px}.stepnum{flex:none;border-radius:8px;background:var(--p);color:var(--c);font-size:12px;width:27px;height:27px;display:grid;place-items:center;font-weight:800}.step p{margin:0 0 8px;color:#485569}.formula{font:500 17px Consolas,monospace;background:#f4f6fb;padding:8px 11px;border-radius:9px;display:inline-block;max-width:100%;overflow-x:auto}.workedfoot{background:#fcfdff;border-top:1px solid #e6eaf0;padding:16px 27px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:13px}.workedfoot b{color:var(--c)}.rule{margin-top:15px;padding:14px 18px;border-left:3px solid var(--c);border-radius:0 10px 10px 0;background:var(--p);font-size:13px}.practice{display:flex;justify-content:space-between;align-items:baseline;margin:29px 0 14px;gap:15px}.practice h3{margin:0}.practice small{color:#8290a1}.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.task{background:white;border:1px solid #dfe4ed;border-radius:13px;padding:15px 13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.task .n{color:#919cac;font-size:11px;min-width:18px}.task .problem{font:500 16px Consolas,monospace;white-space:nowrap;flex:1}.task label{font-size:12px;color:#718096;display:flex;align-items:center;gap:5px;margin-left:auto}.task input{width:55px;border:1px solid #d8e0eb;background:#f7f9fc;padding:8px 5px;text-align:center;border-radius:7px;color:#15213a}.feedback{font-size:11px;flex-basis:100%;display:none;font-weight:700}.task.good{border-color:#9bd3ad;background:#f7fff9}.task.bad{border-color:#e4abab;background:#fffafa}.task.good .feedback{color:#19804b;display:block}.task.bad .feedback{color:#ac4848;display:block}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:17px}.primary,.secondary{padding:11px 17px;border-radius:9px;font-size:13px;font-weight:800}.primary{color:white;background:var(--c);border:none}.secondary{background:white;border:1px solid #d9e0ea;color:#56667c}.score{font-size:13px;color:#667388}.recap{background:#111a2b;color:white;border-radius:20px;padding:30px}.recap p{color:#bdc8d8}.recapgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recapgrid div{background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:16px}.recapgrid code{display:block;color:#bcd0ff;font-size:18px;margin-bottom:8px}.recapgrid span{font-size:12px;color:#d4dce8}.foot{text-align:center;font-size:12px;color:#8794a5;padding-bottom:35px}@media(max-width:850px){.layout{display:block}aside{position:static;margin-bottom:38px}aside h4{display:none}.nav{display:flex;overflow:auto}aside a{white-space:nowrap}.progress{margin-top:8px}}@media(max-width:600px){.shell{padding:0 18px}.hero{padding:50px 0}.bar small{display:none}.tasks,.recapgrid{grid-template-columns:1fr}.steps{padding:22px 18px 3px}.workedtop,.workedfoot{padding:18px}.task .problem{font-size:15px}}@media print{body{background:white}.top{background:white;color:black}.hero{padding:20px 0}.hero h1{font-size:32px}.hero h1 span{color:black}.hero p,.pills,aside,.actions,.task label,.foot{display:none}.layout{display:block}.level{break-inside:avoid;margin-bottom:28px}.worked{box-shadow:none}}
-</style></head><body><header class="top"><div class="shell"><div class="bar"><span><span class="dot"></span>МАТЕМАТИКА / ПРАКТИКУМ</span><small>ИНТЕРАКТИВНЫЙ ТРЕНАЖЁР</small></div><div class="hero"><span class="kicker">Линейные уравнения · с нуля</span><h1>Уравнения.<br><span>От простого к сложному.</span></h1><p>Четыре последовательных уровня. На каждом — подробный разбор, короткое правило и 10 уравнений для самостоятельного решения.</p><div class="pills"><span>04 уровня</span><span>40 заданий</span><span>Пошаговые разборы</span><span>Проверка ответов</span></div></div></div></header><div class="shell layout"><aside><h4>Содержание</h4><nav class="nav"><a href="#level1">01 · Неизвестное слагаемое</a><a href="#level2">02 · Неизвестный множитель</a><a href="#level3">03 · Два действия</a><a href="#level4">04 · Уравнения со скобками</a></nav><div class="progress">Прогресс <span id="count">0 / 40</span><div class="track"><div class="fill" id="fill"></div></div></div></aside><main><section class="level" id="level1" style="--c:#536fe5;--p:#edf1ff"><div class="lvlhead"><span class="num">01</span><div><div class="tag">Уровень 1</div><h2>Неизвестное слагаемое</h2></div></div><p class="desc">Уравнения вида <b>x + a = b</b>.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">x + 7 = 19</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Определяем действие.</p><span class="formula">К неизвестному x прибавлено число 7.</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 7 из обеих частей.</p><span class="formula">x + 7 − 7 = 19 − 7</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 12</span></div></div></div><div class="workedfoot"><b>Ответ: x = 12</b><span>Проверка: 12 + 7 = 19 ✓</span></div></div><div class="rule"><b>Правило:</b> Чтобы найти неизвестное слагаемое, из суммы нужно вычесть известное слагаемое.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 уравнений</small></div><div class="tasks" id="tasks1"></div><div class="actions"><button type="button" class="primary" data-check="1">Проверить ответы</button><button type="button" class="secondary" data-clear="1">Очистить</button><span class="score" id="score1" aria-live="polite"></span></div></section><section class="level" id="level2" style="--c:#23896e;--p:#e4f4ee"><div class="lvlhead"><span class="num">02</span><div><div class="tag">Уровень 2</div><h2>Неизвестный множитель</h2></div></div><p class="desc">Уравнения вида <b>ax = b</b>.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">5x = 35</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Разбираемся с записью.</p><span class="formula">5x означает 5 × x.</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Делим обе части на 5.</p><span class="formula">5x : 5 = 35 : 5</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 7</span></div></div></div><div class="workedfoot"><b>Ответ: x = 7</b><span>Проверка: 5 × 7 = 35 ✓</span></div></div><div class="rule"><b>Правило:</b> Чтобы найти неизвестный множитель, нужно произведение разделить на известный множитель.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 уравнений</small></div><div class="tasks" id="tasks2"></div><div class="actions"><button type="button" class="primary" data-check="2">Проверить ответы</button><button type="button" class="secondary" data-clear="2">Очистить</button><span class="score" id="score2" aria-live="polite"></span></div></section><section class="level" id="level3" style="--c:#ad741e;--p:#fff3df"><div class="lvlhead"><span class="num">03</span><div><div class="tag">Уровень 3</div><h2>Два действия</h2></div></div><p class="desc">Уравнения вида <b>ax + b = c</b>.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">4x + 7 = 31</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Вычитаем 7 из обеих частей.</p><span class="formula">4x + 7 − 7 = 31 − 7</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Делим обе части на 4.</p><span class="formula">4x = 24 → x = 24 : 4</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 6</span></div></div></div><div class="workedfoot"><b>Ответ: x = 6</b><span>Проверка: 4 × 6 + 7 = 31 ✓</span></div></div><div class="rule"><b>Правило:</b> Сначала вычитаем прибавленное число, затем делим на коэффициент перед x.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 уравнений</small></div><div class="tasks" id="tasks3"></div><div class="actions"><button type="button" class="primary" data-check="3">Проверить ответы</button><button type="button" class="secondary" data-clear="3">Очистить</button><span class="score" id="score3" aria-live="polite"></span></div></section><section class="level" id="level4" style="--c:#8151bd;--p:#f2eafb"><div class="lvlhead"><span class="num">04</span><div><div class="tag">Уровень 4</div><h2>Уравнения со скобками</h2></div></div><p class="desc">Уравнения вида <b>a(x + b) = c</b>.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">3(x + 5) = 36</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Делим обе части на 3.</p><span class="formula">3(x + 5) : 3 = 36 : 3</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 5 из обеих частей.</p><span class="formula">x + 5 = 12 → x + 5 − 5 = 12 − 5</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 7</span></div></div></div><div class="workedfoot"><b>Ответ: x = 7</b><span>Проверка: 3 × (7 + 5) = 36 ✓</span></div></div><div class="rule"><b>Правило:</b> Сначала делим на число перед скобками, затем вычитаем число внутри скобок. Также можно раскрыть скобки.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 уравнений</small></div><div class="tasks" id="tasks4"></div><div class="actions"><button type="button" class="primary" data-check="4">Проверить ответы</button><button type="button" class="secondary" data-clear="4">Очистить</button><span class="score" id="score4" aria-live="polite"></span></div></section><section class="recap"><h2>Краткая памятка</h2><p>Какой шаг сделать первым?</p><div class="recapgrid"><div><code>x + a = b</code><span>Вычесть a из обеих частей</span></div><div><code>ax = b</code><span>Разделить обе части на a</span></div><div><code>ax + b = c</code><span>Вычесть b, затем разделить на a</span></div><div><code>a(x + b) = c</code><span>Разделить на a, затем вычесть b</span></div></div></section></main></div><div class="shell foot">Линейные уравнения · 4 уровня · 40 задач · Можно работать без интернета</div><script>
-const levels=[[["x + 5 = 13",8],["x + 8 = 21",13],["x + 12 = 30",18],["x + 17 = 42",25],["x + 9 = 36",27],["x + 24 = 60",36],["x + 35 = 80",45],["x + 16 = 53",37],["x + 48 = 100",52],["x + 27 = 91",64]],[["3x = 24",8],["4x = 36",9],["6x = 42",7],["7x = 63",9],["8x = 96",12],["9x = 108",12],["5x = 85",17],["12x = 144",12],["11x = 187",17],["15x = 225",15]],[["2x + 5 = 17",6],["3x + 4 = 25",7],["5x + 6 = 41",7],["4x + 9 = 45",9],["6x + 7 = 61",9],["7x + 3 = 80",11],["8x + 11 = 107",12],["9x + 5 = 122",13],["12x + 8 = 176",14],["15x + 13 = 238",15]],[["2(x + 3) = 18",6],["3(x + 4) = 33",7],["4(x + 2) = 40",8],["5(x + 6) = 65",7],["6(x + 3) = 72",9],["7(x + 5) = 98",9],["8(x + 4) = 128",12],["9(x + 7) = 180",13],["4(x + 12) = 104",14],["12(x + 8) = 276",15]]];
-for(let k=0;k<4;k++){const root=document.getElementById('tasks'+(k+1));levels[k].forEach(([eq],i)=>{const card=document.createElement('div');card.className='task';const n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');const problem=document.createElement('span');problem.className='problem';problem.textContent=eq;const label=document.createElement('label');label.textContent='x = ';const input=document.createElement('input');input.type='text';input.inputMode='decimal';input.autocomplete='off';input.setAttribute('aria-label','Уровень '+(k+1)+', уравнение '+(i+1));label.append(input);const feedback=document.createElement('span');feedback.className='feedback';card.append(n,problem,label,feedback);root.append(card);input.addEventListener('input',()=>{card.classList.remove('good','bad');document.getElementById('score'+(k+1)).textContent='';progress()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const next=root.querySelectorAll('input')[i+1];next?next.focus():check(k)}})})}
-function progress(){let n=0;for(let k=0;k<4;k++)document.querySelectorAll('#tasks'+(k+1)+' .task').forEach(t=>{if(t.classList.contains('good'))n++});document.getElementById('count').textContent=n+' / 40';document.getElementById('fill').style.width=n/40*100+'%'}
-function check(k){let n=0;document.querySelectorAll('#tasks'+(k+1)+' .task').forEach((t,i)=>{const v=t.querySelector('input').value.trim().replace(',','.');const ok=v!==''&&Number.isFinite(Number(v))&&Number(v)===levels[k][i][1];t.classList.remove('good','bad');t.classList.add(ok?'good':'bad');t.querySelector('.feedback').textContent=ok?'✓ Верно':'Ответ: x = '+levels[k][i][1];if(ok)n++});document.getElementById('score'+(k+1)).textContent='Верно: '+n+' из 10';progress()}
-document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(Number(b.dataset.check)-1));document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{const k=Number(b.dataset.clear);document.querySelectorAll('#tasks'+k+' .task').forEach(t=>{t.querySelector('input').value='';t.classList.remove('good','bad')});document.getElementById('score'+k).textContent='';progress()});
+
+.task .problem{white-space:normal;min-width:0}
+.task input{width:72px}
+.task input.long-answer{width:132px}
+#level10 .tasks{grid-template-columns:1fr}
+#level10 .task{align-items:flex-start}
+#level10 .problem,.example-text{font:600 15px/1.6 Manrope,Arial,sans-serif}
+.lvlhead .num{flex:none}
+.step>div{min-width:0}
+.formula{white-space:normal}
+@media(min-width:851px) and (max-height:820px){aside{max-height:calc(100vh - 48px);overflow-y:auto}}
+@media print{.level{break-inside:auto}.task,.worked{break-inside:avoid}}
+</style></head><body><header class="top"><div class="shell"><div class="bar"><span><span class="dot"></span>МАТЕМАТИКА / ПРАКТИКУМ</span><small>ИНТЕРАКТИВНЫЙ ТРЕНАЖЁР</small></div><div class="hero"><span class="kicker">Алгебра · 7 класс</span><h1>Уравнения.<br><span>От простого к сложному.</span></h1><p>От простых уравнений до дробей и текстовых задач. На каждом уровне — разбор и 10 заданий. Нажми «Новый набор», чтобы получить другие примеры.</p><div class="pills"><span>10 уровней</span><span>100 заданий</span><span>Пошаговые разборы</span><span>Проверка ответов</span></div></div></div></header>
+<div class="shell layout"><aside><h4>Содержание</h4><nav class="nav"><a href="#level1">01 · Неизвестное слагаемое</a><a href="#level2">02 · Умножение и деление</a><a href="#level3">03 · Два действия</a><a href="#level4">04 · Уравнения со скобками</a>
+<a href="#level5">05 · Икс в обеих частях</a>
+<a href="#level6">06 · Десятичные дроби</a>
+<a href="#level7">07 · Обыкновенные дроби</a>
+<a href="#level8">08 · Сколько корней?</a>
+<a href="#level9">09 · Разложение на множители</a>
+<a href="#level10">10 · Текстовые задачи</a>
+</nav><div class="progress">Прогресс <span id="count">0 / 100</span><div class="track"><div class="fill" id="fill"></div></div></div></aside><main><section class="level" id="level1" style="--c:#536fe5;--p:#edf1ff"><div class="lvlhead"><span class="num">01</span><div><div class="tag">Уровень 1</div><h2>Неизвестное слагаемое</h2></div></div><p class="desc">Сложение и вычитание. Неизвестное может стоять и после знака минус.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">x + 7 = 19</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Определяем действие.</p><span class="formula">К неизвестному x прибавлено число 7.</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 7 из обеих частей.</p><span class="formula">x + 7 − 7 = 19 − 7</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 12</span></div></div></div><div class="workedfoot"><b>Ответ: x = 12</b><span>Проверка: 12 + 7 = 19 ✓</span></div></div><div class="rule"><b>Правило:</b> Чтобы найти неизвестное слагаемое, из суммы нужно вычесть известное слагаемое. Если x — вычитаемое, вычти разность из уменьшаемого.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div><div class="tasks" id="tasks1"></div><div class="actions"><button type="button" class="primary" data-check="1">Проверить ответы</button><button type="button" class="secondary" data-clear="1">Очистить</button><button type="button" class="secondary" data-new="1">Новый набор</button><span class="score" id="score1" aria-live="polite"></span></div></section>
+<section class="level" id="level2" style="--c:#23896e;--p:#e4f4ee"><div class="lvlhead"><span class="num">02</span><div><div class="tag">Уровень 2</div><h2>Умножение и деление</h2></div></div><p class="desc">Найди неизвестный множитель или делимое.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">5x = 35</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Разбираемся с записью.</p><span class="formula">5x означает 5 × x.</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Делим обе части на 5.</p><span class="formula">5x : 5 = 35 : 5</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 7</span></div></div></div><div class="workedfoot"><b>Ответ: x = 7</b><span>Проверка: 5 × 7 = 35 ✓</span></div></div><div class="rule"><b>Правило:</b> Чтобы найти неизвестный множитель, нужно произведение разделить на известный множитель. Чтобы найти делимое, умножь частное на делитель.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div><div class="tasks" id="tasks2"></div><div class="actions"><button type="button" class="primary" data-check="2">Проверить ответы</button><button type="button" class="secondary" data-clear="2">Очистить</button><button type="button" class="secondary" data-new="2">Новый набор</button><span class="score" id="score2" aria-live="polite"></span></div></section>
+<section class="level" id="level3" style="--c:#ad741e;--p:#fff3df"><div class="lvlhead"><span class="num">03</span><div><div class="tag">Уровень 3</div><h2>Два действия</h2></div></div><p class="desc">Уравнения вида <b>ax + b = c</b>, в том числе с отрицательными числами.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">4x + 7 = 31</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Вычитаем 7 из обеих частей.</p><span class="formula">4x + 7 − 7 = 31 − 7</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Делим обе части на 4.</p><span class="formula">4x = 24 → x = 24 : 4</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 6</span></div></div></div><div class="workedfoot"><b>Ответ: x = 6</b><span>Проверка: 4 × 6 + 7 = 31 ✓</span></div></div><div class="rule"><b>Правило:</b> Сначала вычитаем прибавленное число, затем делим на коэффициент перед x.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div><div class="tasks" id="tasks3"></div><div class="actions"><button type="button" class="primary" data-check="3">Проверить ответы</button><button type="button" class="secondary" data-clear="3">Очистить</button><button type="button" class="secondary" data-new="3">Новый набор</button><span class="score" id="score3" aria-live="polite"></span></div></section>
+<section class="level" id="level4" style="--c:#8151bd;--p:#f2eafb"><div class="lvlhead"><span class="num">04</span><div><div class="tag">Уровень 4</div><h2>Уравнения со скобками</h2></div></div><p class="desc">Множитель перед скобками, минус перед скобками и скобки в обеих частях.</p><div class="worked"><div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">3(x + 5) = 36</span></div><div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Делим обе части на 3.</p><span class="formula">3(x + 5) : 3 = 36 : 3</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 5 из обеих частей.</p><span class="formula">x + 5 = 12 → x + 5 − 5 = 12 − 5</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получаем ответ.</p><span class="formula">x = 7</span></div></div></div><div class="workedfoot"><b>Ответ: x = 7</b><span>Проверка: 3 × (7 + 5) = 36 ✓</span></div></div><div class="rule"><b>Правило:</b> Умножай каждый член в скобках на множитель перед ними. Если одна часть целиком умножена на одно число, можно начать с деления обеих частей на это число.</div><div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div><div class="tasks" id="tasks4"></div><div class="actions"><button type="button" class="primary" data-check="4">Проверить ответы</button><button type="button" class="secondary" data-clear="4">Очистить</button><button type="button" class="secondary" data-new="4">Новый набор</button><span class="score" id="score4" aria-live="polite"></span></div></section>
+<section class="level" id="level5" style="--c:#365db6;--p:#edf1ff">
+<div class="lvlhead"><span class="num">05</span><div><div class="tag">Уровень 5</div><h2>Икс в обеих частях</h2></div></div>
+<p class="desc">Приведи подобные слагаемые и собери все члены с x в одной части.</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">4x − 3 + 2x = 2x + 13</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Приводим подобные слагаемые слева.</p><span class="formula">6x − 3 = 2x + 13</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 2x из обеих частей и прибавляем 3.</p><span class="formula">4x = 16</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Делим обе части на 4.</p><span class="formula">x = 4</span></div></div></div>
+<div class="workedfoot"><b>Ответ: x = 4</b><span>Проверка: 21 = 21 при x = 4</span></div>
+</div>
+<div class="rule"><b>Правило:</b> При переносе слагаемого через знак равенства его знак меняется.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks5"></div>
+<div class="actions"><button type="button" class="primary" data-check="5">Проверить ответы</button><button type="button" class="secondary" data-clear="5">Очистить</button><button type="button" class="secondary" data-new="5">Новый набор</button><span class="score" id="score5" aria-live="polite"></span></div>
+</section>
+
+<section class="level" id="level6" style="--c:#167553;--p:#e4f4ee">
+<div class="lvlhead"><span class="num">06</span><div><div class="tag">Уровень 6</div><h2>Десятичные дроби</h2></div></div>
+<p class="desc">Тренируйся работать с десятичными коэффициентами. В ответе можно поставить запятую или точку.</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">0,4x + 1,2 = 2,6</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Умножаем обе части на 10.</p><span class="formula">4x + 12 = 26</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 12 из обеих частей.</p><span class="formula">4x = 14</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Делим обе части на 4.</p><span class="formula">x = 3,5</span></div></div></div>
+<div class="workedfoot"><b>Ответ: x = 3,5</b><span>Проверка: 0,4 · 3,5 + 1,2 = 2,6</span></div>
+</div>
+<div class="rule"><b>Правило:</b> При умножении на 10, 100 или 1000 умножай каждый член обеих частей.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks6"></div>
+<div class="actions"><button type="button" class="primary" data-check="6">Проверить ответы</button><button type="button" class="secondary" data-clear="6">Очистить</button><button type="button" class="secondary" data-new="6">Новый набор</button><span class="score" id="score6" aria-live="polite"></span></div>
+</section>
+
+<section class="level" id="level7" style="--c:#8b5616;--p:#fff3df">
+<div class="lvlhead"><span class="num">07</span><div><div class="tag">Уровень 7</div><h2>Обыкновенные дроби</h2></div></div>
+<p class="desc">Уравнения с дробными коэффициентами и выражениями в числителе. Ответ можно ввести как 2/3.</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">(x + 1)/3 − x/4 = 1</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Наименьшее общее кратное знаменателей 3 и 4 равно 12. Умножаем обе части на 12.</p><span class="formula">4(x + 1) − 3x = 12</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Раскрываем скобки и приводим подобные.</p><span class="formula">x + 4 = 12</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Вычитаем 4 из обеих частей.</p><span class="formula">x = 8</span></div></div></div>
+<div class="workedfoot"><b>Ответ: x = 8</b><span>Проверка: (8 + 1)/3 − 8/4 = 1</span></div>
+</div>
+<div class="rule"><b>Правило:</b> Чтобы избавиться от знаменателей, умножь обе части уравнения на их общее кратное.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks7"></div>
+<div class="actions"><button type="button" class="primary" data-check="7">Проверить ответы</button><button type="button" class="secondary" data-clear="7">Очистить</button><button type="button" class="secondary" data-new="7">Новый набор</button><span class="score" id="score7" aria-live="polite"></span></div>
+</section>
+
+<section class="level" id="level8" style="--c:#7750a6;--p:#f2eafb">
+<div class="lvlhead"><span class="num">08</span><div><div class="tag">Уровень 8</div><h2>Сколько корней?</h2></div></div>
+<p class="desc">Введи число, «нет решений» или «любое число».</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">3(x − 2) = 3x − 5</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Раскрываем скобки.</p><span class="formula">3x − 6 = 3x − 5</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Вычитаем 3x из обеих частей.</p><span class="formula">−6 = −5</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Получилось неверное равенство, поэтому подходящих значений x нет.</p></div></div></div>
+<div class="workedfoot"><b>Ответ: нет решений</b></div>
+</div>
+<div class="rule"><b>Правило:</b> Если x исчез, верное равенство означает, что подходит любое число. Неверное равенство означает, что решений нет.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks8"></div>
+<div class="actions"><button type="button" class="primary" data-check="8">Проверить ответы</button><button type="button" class="secondary" data-clear="8">Очистить</button><button type="button" class="secondary" data-new="8">Новый набор</button><span class="score" id="score8" aria-live="polite"></span></div>
+</section>
+
+<section class="level" id="level9" style="--c:#a3405e;--p:#fff0f4">
+<div class="lvlhead"><span class="num">09</span><div><div class="tag">Уровень 9</div><h2>Уравнения с разложением на множители</h2></div></div>
+<p class="desc">Используй правило нулевого произведения. Запиши два корня через точку с запятой, например −2; 3.</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="eq">x² − 5x = 0</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Выносим общий множитель x за скобки.</p><span class="formula">x(x − 5) = 0</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Приравниваем каждый множитель к нулю.</p><span class="formula">x = 0 или x − 5 = 0</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Записываем оба корня.</p><span class="formula">x = 0 или x = 5</span></div></div></div>
+<div class="workedfoot"><b>Ответ: 0; 5</b><span>Проверка: 0² − 5 · 0 = 0, 5² − 5 · 5 = 0</span></div>
+</div>
+<div class="rule"><b>Правило:</b> Произведение равно нулю, если хотя бы один из множителей равен нулю.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks9"></div>
+<div class="actions"><button type="button" class="primary" data-check="9">Проверить ответы</button><button type="button" class="secondary" data-clear="9">Очистить</button><button type="button" class="secondary" data-new="9">Новый набор</button><span class="score" id="score9" aria-live="polite"></span></div>
+</section>
+
+<section class="level" id="level10" style="--c:#276a76;--p:#e8f4f6">
+<div class="lvlhead"><span class="num">10</span><div><div class="tag">Уровень 10</div><h2>Задачи на составление уравнения</h2></div></div>
+<p class="desc">Обозначь неизвестное через x и составь уравнение. В поле ответа введи число без единиц измерения.</p>
+<div class="worked">
+<div class="workedtop"><b>РАЗБОР ПРИМЕРА</b><span class="example-text">Периметр прямоугольника — 34 см. Длина на 3 см больше ширины. Найди ширину прямоугольника.</span></div>
+<div class="steps"><div class="step"><span class="stepnum">1</span><div><p>Пусть x — ширина в сантиметрах. Тогда длина — x + 3.</p><span class="formula">2(x + x + 3) = 34</span></div></div><div class="step"><span class="stepnum">2</span><div><p>Раскрываем скобки и вычитаем 6 из обеих частей.</p><span class="formula">4x + 6 = 34 → 4x = 28</span></div></div><div class="step"><span class="stepnum">3</span><div><p>Делим обе части на 4.</p><span class="formula">x = 7</span></div></div></div>
+<div class="workedfoot"><b>Ответ: 7 см</b><span>Проверка: 2 · (7 + 10) = 34 см</span></div>
+</div>
+<div class="rule"><b>Правило:</b> Сначала реши, что обозначить через x. Вырази остальные величины через x, а затем запиши равенство по условию.</div>
+<div class="practice"><h3>Самостоятельная практика</h3><small>10 заданий</small></div>
+<div class="tasks" id="tasks10"></div>
+<div class="actions"><button type="button" class="primary" data-check="10">Проверить ответы</button><button type="button" class="secondary" data-clear="10">Очистить</button><button type="button" class="secondary" data-new="10">Новый набор</button><span class="score" id="score10" aria-live="polite"></span></div>
+</section>
+<section class="recap"><h2>Краткая памятка</h2><p>Какой шаг сделать первым?</p><div class="recapgrid"><div><code>x + a = b</code><span>Вычесть a из обеих частей</span></div><div><code>ax = b</code><span>Разделить обе части на a, если a ≠ 0</span></div><div><code>ax + b = c</code><span>Вычесть b, затем разделить на a, если a ≠ 0</span></div><div><code>a(x + b) = c</code><span>Разделить на a, если a ≠ 0, затем вычесть b</span></div><div><code>ax + b = cx + d</code><span>Собрать члены с x в одной части</span></div><div><code>Дробные коэффициенты</code><span>Умножить обе части на общее кратное знаменателей</span></div></div></section></main></div><div class="shell foot">Алгебра · 7 класс</div><script>
+const tasksPerLevel = 10;
+const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+const pick = values => values[randomInt(0, values.length - 1)];
+const nonzero = (min, max) => pick(Array.from({length: max - min + 1}, (_, i) => min + i).filter(Boolean));
+const fmt = value => String(value).replace('-', '−').replace('.', ',');
+const add = value => value < 0 ? ' − ' + fmt(-value) : ' + ' + fmt(value);
+const offset = value => value ? add(value) : '';
+const term = (coefficient, variable = 'x') => {
+  if (coefficient === 1) return variable;
+  if (coefficient === -1) return '−' + variable;
+  return fmt(coefficient) + variable;
+};
+const linear = (coefficient, constant) => term(coefficient) + offset(constant);
+
+function ratio(numerator, denominator) {
+  let a = Math.abs(numerator);
+  let b = denominator;
+  while (b !== 0) [a, b] = [b, a % b];
+  return a === denominator ? numerator / denominator : (numerator / a) + '/' + (denominator / a);
+}
+
+function equation(left, right, ...answers) {
+  return {problem: left + ' = ' + right, answers: answers.map(fmt)};
+}
+
+const generators = [
+  variant => {
+    const x = variant < 2 ? randomInt(1, 26) : randomInt(-24, 24);
+    const a = randomInt(3, 35);
+    return [
+      equation('x + ' + a, fmt(x + a), x),
+      equation('x − ' + a, fmt(x - a), x),
+      equation(a + ' − x', fmt(a - x), x),
+      equation(a + ' + x', fmt(a + x), x),
+      equation(fmt(x + a), 'x + ' + a, x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-15, 15);
+    const a = randomInt(2, 12);
+    return [
+      equation(term(a), fmt(a * x), x),
+      equation(term(-a), fmt(-a * x), x),
+      equation('x/' + a, fmt(x), a * x),
+      equation('x/(−' + a + ')', fmt(x), -a * x),
+      equation(fmt(a * x), term(a), x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-14, 14);
+    const a = randomInt(2, 9);
+    const b = randomInt(2, 30);
+    return [
+      equation(linear(a, b), fmt(a * x + b), x),
+      equation(linear(a, -b), fmt(a * x - b), x),
+      equation(linear(-a, b), fmt(-a * x + b), x),
+      equation(b + ' − ' + term(a), fmt(b - a * x), x),
+      equation(fmt(-a * x - b), linear(-a, -b), x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-12, 12);
+    const a = randomInt(2, 8);
+    const b = nonzero(-10, 10);
+    const c = nonzero(-10, 10);
+    const bracket = '(x' + add(b) + ')';
+    const otherBracket = '(x' + add(c) + ')';
+    return [
+      equation(a + bracket, fmt(a * (x + b)), x),
+      equation('−' + a + bracket, fmt(-a * (x + b)), x),
+      equation(fmt(c) + ' − ' + bracket, fmt(c - (x + b)), x),
+      equation(a + bracket + add(c), fmt(a * (x + b) + c), x),
+      equation(a + bracket, otherBracket + offset(a * (x + b) - (x + c)), x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-12, 12);
+    const a = randomInt(2, 8);
+    const b = nonzero(-14, 14);
+    const c = a + randomInt(1, 6);
+    return [
+      equation(linear(a, b), linear(c, (a - c) * x + b), x),
+      equation(linear(-a, b), linear(c, (-a - c) * x + b), x),
+      equation(linear(a, b) + ' + ' + term(c), linear(c, a * x + b), x),
+      equation(a + '(x' + add(b) + ')', linear(c, (a - c) * x + a * b), x),
+      equation(linear(a, b) + ' − ' + term(c), c + '(x' + add(b) + ')' + offset((a - 2 * c) * x + (1 - c) * b), x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-35, 35);
+    const a = randomInt(2, 9);
+    const b = nonzero(-27, 27);
+    const c = a + randomInt(1, 8);
+    return [
+      equation(linear(a / 10, b / 10), fmt((a * x + 10 * b) / 100), x / 10),
+      equation(linear(-a / 10, b / 10), fmt((-a * x + 10 * b) / 100), x / 10),
+      equation(linear(a / 10, b / 10), linear(c / 10, ((a - c) * x + 10 * b) / 100), x / 10),
+      equation(fmt(a / 10) + '(x' + add(b / 10) + ')', fmt(a * (x + b) / 100), x / 10),
+      equation(linear(-a / 100, b / 10), fmt((-a * x + 100 * b) / 1000), x / 10),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-12, 12);
+    const a = randomInt(2, 6);
+    const b = nonzero(-9, 9);
+    const numerator = nonzero(-11, 11);
+    const denominator = pick([3, 6, 7, 9, 11]);
+    return [
+      equation('(x' + offset(a * b - x) + ')/' + a, fmt(b), x),
+      equation('x/' + a + add(b), fmt(ratio(numerator, a)), numerator - a * b),
+      equation('(x' + add(b) + ')/' + a, '(2x' + offset(b - x) + ')/' + a, x),
+      equation(a + 'x/' + denominator, fmt(ratio(numerator, denominator)), ratio(numerator, a)),
+      equation('(x' + add(b) + ')/' + a + ' − x/' + (a + 1), fmt(ratio(x + (a + 1) * b, a * (a + 1))), x),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(-10, 10);
+    const a = randomInt(2, 9);
+    const b = nonzero(-9, 9);
+    const delta = nonzero(-4, 4);
+    return [
+      equation(a + '(x' + add(b) + ')', linear(a, a * b), 'любое число'),
+      equation(a + '(x' + add(b) + ')', linear(a, a * b + delta), 'нет решений'),
+      equation(linear(a, b), linear(a + 1, b - x), x),
+      equation(linear(a, b) + ' − ' + term(a), fmt(b + delta), 'нет решений'),
+      equation(linear(a, b) + ' − ' + term(a), fmt(b), 'любое число'),
+    ][variant];
+  },
+  variant => {
+    const a = nonzero(-12, 12);
+    const b = a + randomInt(1, 9);
+    const magnitude = randomInt(2, 15);
+    const factor = root => '(x' + offset(-root) + ')';
+    const signedX = coefficient => (coefficient < 0 ? ' − ' : ' + ') + term(Math.abs(coefficient));
+    const nonzeroRoot = b || -1;
+    return [
+      equation(factor(a) + factor(b), '0', a, b),
+      equation('x²' + signedX(-a), '0', 0, a),
+      equation('x² − ' + magnitude ** 2, '0', -magnitude, magnitude),
+      equation(term(magnitude, 'x²') + signedX(-magnitude * nonzeroRoot), '0', 0, nonzeroRoot),
+      equation(factor(a) + '² − ' + magnitude ** 2, '0', a - magnitude, a + magnitude),
+    ][variant];
+  },
+  variant => {
+    const x = randomInt(4, 20);
+    const a = randomInt(2, 9);
+    const price = randomInt(35, 96);
+    const percent = pick([10, 15, 20, 25, 30, 40]);
+    const speed = randomInt(35, 60);
+    const tasks = [
+      ['Периметр прямоугольника — ' + (4 * x + 2 * a) + ' см. Длина на ' + a + ' см больше ширины. Найди ширину прямоугольника в сантиметрах.', x],
+      ['На двух полках ' + (3 * x + a) + ' книг. На второй полке книг вдвое больше, чем на первой, плюс ещё ' + a + '. Сколько книг на первой полке?', x],
+      ['За ' + a + ' одинаковых тетрадей и ручку за ' + price + ' руб. заплатили ' + (a * (x + 30) + price) + ' руб. Найди цену одной тетради в рублях.', x + 30],
+      ['После скидки ' + percent + '% рюкзак стоит ' + (x * (100 - percent)) + ' руб. Сколько рублей стоил рюкзак до скидки?', x * 100],
+      ['Два автобуса одновременно выехали навстречу друг другу. Скорость первого — ' + speed + ' км/ч, второго — на ' + a + ' км/ч больше. Расстояние между ними при выезде — ' + fmt((2 * speed + a) * (x / 4)) + ' км. Через сколько часов они встретились?', x / 4],
+    ];
+    const [problem, answer] = tasks[variant];
+    return {problem, answers: [fmt(answer)]};
+  },
+];
+
+const practice = generators.map((generate, index) => {
+  const number = index + 1;
+  return {
+    generate,
+    root: document.getElementById('tasks' + number),
+    score: document.getElementById('score' + number),
+    tasks: [],
+  };
+});
+
+function newSet(index) {
+  const level = practice[index];
+  const seen = new Set(level.tasks.map(task => task.problem));
+  level.tasks = [];
+  for (let i = 0; i < tasksPerLevel; i++) {
+    let task;
+    do {
+      task = level.generate(i % 5);
+    } while (seen.has(task.problem));
+    seen.add(task.problem);
+    level.tasks.push(task);
+  }
+  for (let i = level.tasks.length - 1; i > 0; i--) {
+    const j = randomInt(0, i);
+    [level.tasks[i], level.tasks[j]] = [level.tasks[j], level.tasks[i]];
+  }
+  level.root.replaceChildren(...level.tasks.map((task, i) => taskCard(task, index, i)));
+  level.score.textContent = '';
+  updateProgress();
+}
+
+function taskCard(task, index, i) {
+  const level = practice[index];
+  const card = document.createElement('div');
+  card.className = 'task';
+  const number = document.createElement('span');
+  number.className = 'n';
+  number.textContent = String(i + 1).padStart(2, '0');
+  const problem = document.createElement('span');
+  problem.className = 'problem';
+  problem.id = 'problem-' + (index + 1) + '-' + (i + 1);
+  problem.textContent = task.problem;
+  const label = document.createElement('label');
+  label.textContent = index >= 7 ? 'Ответ' : 'x =';
+  const input = document.createElement('input');
+  input.type = 'text';
+  if (index < 5 || index === 9) input.inputMode = 'decimal';
+  if (index === 7 || index === 8) input.className = 'long-answer';
+  input.autocomplete = 'off';
+  input.maxLength = 80;
+  input.setAttribute('aria-label', 'Ответ на задание ' + (i + 1) + ', уровень ' + (index + 1));
+  input.setAttribute('aria-describedby', problem.id);
+  label.append(input);
+  const feedback = document.createElement('span');
+  feedback.className = 'feedback';
+  card.append(number, problem, label, feedback);
+
+  input.addEventListener('input', () => {
+    card.classList.remove('good', 'bad');
+    level.score.textContent = '';
+    updateProgress();
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    const next = level.root.querySelectorAll('input')[i + 1];
+    if (next) next.focus();
+    else check(index);
+  });
+  return card;
+}
+
+function readNumber(value) {
+  const text = value.trim().replaceAll('−', '-').replaceAll(',', '.');
+  const fraction = text.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+  if (fraction) {
+    const denominator = BigInt(fraction[2]);
+    return denominator === 0n ? null : [BigInt(fraction[1]), denominator];
+  }
+  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) return null;
+  const parts = text.split('.');
+  return [BigInt(parts.join('')), 10n ** BigInt(parts[1]?.length ?? 0)];
+}
+
+function sameNumber(value, answer) {
+  const actual = readNumber(value);
+  const expected = readNumber(answer);
+  return actual !== null && expected !== null && actual[0] * expected[1] === expected[0] * actual[1];
+}
+
+function matches(value, answers) {
+  const text = value.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (answers[0] === 'нет решений') return /^(нет решений|нет корней|решений нет|корней нет|∅)$/.test(text);
+  if (answers[0] === 'любое число') return /^(любое число|любые числа|все числа|все действительные числа|бесконечно много решений|r|ℝ)$/.test(text);
+  if (answers.length === 1) return sameNumber(text, answers[0]);
+  const roots = text.split(';');
+  return roots.length === 2 && (
+    (sameNumber(roots[0], answers[0]) && sameNumber(roots[1], answers[1])) ||
+    (sameNumber(roots[1], answers[0]) && sameNumber(roots[0], answers[1]))
+  );
+}
+
+function updateProgress() {
+  const solved = document.querySelectorAll('.task.good').length;
+  const total = practice.length * tasksPerLevel;
+  document.getElementById('count').textContent = solved + ' / ' + total;
+  document.getElementById('fill').style.width = solved / total * 100 + '%';
+}
+
+function check(index) {
+  const level = practice[index];
+  let correct = 0;
+  Array.from(level.root.children).forEach((card, i) => {
+    const value = card.querySelector('input').value.trim();
+    const {answers} = level.tasks[i];
+    const valid = value !== '' && matches(value, answers);
+    card.classList.toggle('good', valid);
+    card.classList.toggle('bad', value !== '' && !valid);
+    card.querySelector('.feedback').textContent = valid ? '✓ Верно' : 'Ответ: ' + answers.join('; ');
+    if (valid) correct++;
+  });
+  level.score.textContent = 'Верно: ' + correct + ' из ' + level.tasks.length;
+  updateProgress();
+}
+
+function clear(index) {
+  const level = practice[index];
+  for (const card of level.root.children) {
+    card.querySelector('input').value = '';
+    card.classList.remove('good', 'bad');
+  }
+  level.score.textContent = '';
+  updateProgress();
+}
+
+for (const [action, handler] of Object.entries({check, clear, new: newSet})) {
+  document.querySelectorAll('[data-' + action + ']').forEach(button => {
+    button.addEventListener('click', () => handler(Number(button.dataset[action]) - 1));
+  });
+}
+practice.forEach((_, index) => newSet(index));
 </script></body></html>
