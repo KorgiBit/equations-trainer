@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <title>Геометрия · 7 класс — Корги-бит</title>
+  <link rel="stylesheet" href="../math.css">
+  <script type="module" src="practice.js"></script>
+</head>
+<body class="course">
+  <header class="coursebar"><div class="course-width coursebar-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">∠</span> Корги-бит</a>
+    <nav aria-label="Разделы"><a href="../#algebra">Алгебра</a><a href="./" aria-current="page">Геометрия</a></nav>
+  </div></header>
+  <main class="course-width geometry">
+    <div id="catalog">
+      <p class="course-kicker">Практикум · 7 класс</p>
+      <h1>Геометрия</h1>
+      <p class="hub-intro">Выбери тему. В каждой тренировке есть разбор и шесть заданий.</p>
+      <nav id="topics" class="topics" aria-label="Темы геометрии"></nav>
+    </div>
+    <section id="training" aria-labelledby="topic-title" hidden>
+      <a class="back-link" href="#">← Все темы</a>
+      <h1 id="topic-title" tabindex="-1"></h1>
+      <details class="example">
+        <summary>Разбор примера</summary>
+        <p id="example-text"></p>
+        <ol id="example-steps"></ol>
+      </details>
+      <div id="exercise"></div>
+      <button class="course-secondary new-set" id="new-set" type="button">Новый набор</button>
+    </section>
+    <noscript>Для интерактивных заданий включи JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
