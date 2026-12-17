@@ -47,6 +47,17 @@ function towards(a, b, distance) {
   return [a[0] + dx * distance / length, a[1] + dy * distance / length];
 }
 
+function exteriorAngle(a, b, c) {
+  const along = towards(a, b, Math.hypot(b[0] - a[0], b[1] - a[1]) + 56);
+  const start = towards(b, c, 38);
+  const end = towards(b, along, 38);
+  const cross = (c[0] - b[0]) * (along[1] - b[1]) - (c[1] - b[1]) * (along[0] - b[0]);
+  const mid = towards(b, middle(start, end), 25);
+  return line(b, along, 'dashed')
+    + '<path class="sector" d="M ' + b.join(' ') + ' L ' + start.join(' ') + ' A 38 38 0 0 ' + (cross > 0 ? 1 : 0) + ' ' + end.join(' ') + ' Z"/>'
+    + label(mid, '?');
+}
+
 function polygon(points, vertexNames, angles, sides = []) {
   const center = [points.reduce((sum, p) => sum + p[0], 0) / points.length,
     points.reduce((sum, p) => sum + p[1], 0) / points.length];
@@ -62,14 +73,15 @@ function polygon(points, vertexNames, angles, sides = []) {
   }).join('');
 }
 
-export function triangle({ values, angles = [], sides = [], reflect = false, median = false }) {
+export function triangle({ values, angles = [], sides = [], reflect = false, median = false, exterior = false }) {
   const [a, b, c] = values.map(radians);
   const height = Math.sin(a) * Math.sin(b) / Math.sin(c);
   const points = fit([[0, 0], [1, 0], [height / Math.tan(a), -height]], reflect);
   const [vertex, left, apex] = points;
   const foot = middle(left, apex);
   const medianLine = median ? line(vertex, foot, 'figure-accent') + point(foot) + label(towards(foot, vertex, -17), 'D') : '';
-  return svg(polygon(points, ['A', 'B', 'C'], angles, sides) + medianLine, 'Треугольник ABC');
+  return svg(polygon(points, ['A', 'B', 'C'], angles, sides) + medianLine + (exterior ? exteriorAngle(vertex, left, apex) : ''),
+    exterior ? 'Треугольник ABC с внешним углом при вершине B' : 'Треугольник ABC');
 }
 
 export function quadrilateral({ angle = 90, angles = [], sides = [], reflect = false, parallelogram = false }) {

@@ -57,7 +57,8 @@ function triangles({ int, flip }) {
   return [
     task('Найди ∠C по двум известным углам.', draw([a, b, c], [degrees(a), degrees(b), '?']), number(c, '°'),
       'Сколько градусов в сумме дают три внутренних угла?', '∠C = 180° − ' + degrees(a) + ' − ' + degrees(b) + ' = ' + degrees(c) + '.'),
-    task('Найди внешний угол при вершине B, смежный с внутренним ∠B.', draw([a, b, c], [degrees(a), '', degrees(c)]),
+    task('Найди внешний угол при вершине B (отмечен знаком вопроса). Он образован стороной BC и продолжением стороны AB.',
+      triangle({ values: [a, b, c], angles: [degrees(a), '', degrees(c)], reflect: flip, exterior: true }),
       number(180 - b, '°'), 'Внешний угол равен сумме двух внутренних углов, не смежных с ним.',
       'Складываем углы при вершинах A и C: ' + degrees(a) + ' + ' + degrees(c) + ' = ' + degrees(180 - b) + '.'),
     task('В равнобедренном треугольнике ABC стороны AC и BC равны. Угол при C на ' + degrees(difference)
