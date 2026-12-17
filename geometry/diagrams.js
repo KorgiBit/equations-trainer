@@ -1,5 +1,12 @@
 const radians = degrees => degrees * Math.PI / 180;
 const polar = ([x, y], length, angle) => [x + length * Math.cos(radians(angle)), y + length * Math.sin(radians(angle))];
+export const ccw = ([x, y], length, angle) => [x + length * Math.cos(radians(angle)), y - length * Math.sin(radians(angle))];
+export const sectorPath = (center, length, from, size, className) => {
+  const start = ccw(center, length, from);
+  const end = ccw(center, length, from + size);
+  return '<path class="' + className + '" d="M ' + center.join(' ') + ' L ' + start.join(' ') + ' A ' + length + ' ' + length
+    + ' 0 ' + (size > 180 ? 1 : 0) + ' 0 ' + end.join(' ') + ' Z"/>';
+};
 const middle = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
 const svg = (body, description = 'Чертёж к задаче') =>
@@ -156,4 +163,34 @@ export function circle({ rotation = 0, segments = false, labels = false, distanc
     body += labels ? name(a, 'A') + name(b, 'B') + name(c, 'C') + name(d, 'D') : '';
   }
   return svg(body + point(center) + label([center[0] - 9, center[1] + 14], 'O'), 'Окружность с центром O');
+}
+
+// Две прямые a и b и секущая. Углы при каждой прямой нумеруются от 0 до 3 против часовой стрелки,
+// начиная с угла между правым лучом прямой и верхней частью секущей.
+export function parallelLines({ angle, tilt = 0, labels = {}, marked = {}, handle = false }) {
+  const center = [180, 115];
+  const half = 40 / Math.sin(radians(angle));
+  const upper = ccw(center, half, angle);
+  const lower = ccw(center, half, angle + 180);
+  const aDirections = [0, angle, 180, angle + 180];
+  const bDirections = [tilt, angle, tilt + 180, angle + 180];
+  const lineAt = (point, direction, name) => {
+    const [x0, y0] = ccw(point, 320, direction);
+    const [x1, y1] = ccw(point, 320, direction + 180);
+    const edge = 24;
+    const y = point[1] - (edge - point[0]) * Math.tan(radians(direction));
+    return line([x0, y0], [x1, y1]) + label([edge, y - 14], name);
+  };
+  const angles = (point, directions, kind) => directions.map((from, index) => {
+    const size = ((directions[(index + 1) % 4] - from) % 360 + 360) % 360;
+    const marks = (marked[kind] || []).includes(index);
+    const shape = marks ? sectorPath(point, 38, from, size, 'xs ' + (kind === 'a' ? 'xs-base' : 'xs-adj')) : '';
+    return shape + label(ccw(point, 54, from + size / 2), (labels[kind] || [])[index]);
+  }).join('');
+  const body = lineAt(upper, 0, 'a') + lineAt(lower, tilt, 'b')
+    + line(ccw(center, 100, angle), ccw(center, 100, angle + 180), 'figure-accent')
+    + angles(upper, aDirections, 'a') + angles(lower, bDirections, 'b') + point(upper) + point(lower)
+    + (handle ? '<circle class="handle" data-handle="t" tabindex="0" role="button" aria-label="Повернуть секущую" cx="'
+      + ccw(center, 100, angle)[0] + '" cy="' + ccw(center, 100, angle)[1] + '" r="10"/>' : '');
+  return svg(body, 'Две прямые и секущая');
 }

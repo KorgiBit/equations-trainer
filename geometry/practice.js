@@ -1,4 +1,5 @@
 import { topics } from './topics.js';
+import { explorers } from './explore.js';
 
 const catalog = document.getElementById('catalog');
 const training = document.getElementById('training');
@@ -6,6 +7,8 @@ const topicList = document.getElementById('topics');
 const title = document.getElementById('topic-title');
 const example = document.querySelector('.example');
 const exercise = document.getElementById('exercise');
+const explore = document.getElementById('explore');
+const exploreHost = document.getElementById('explore-host');
 const newSetButton = document.getElementById('new-set');
 const sessions = new Map();
 
@@ -60,6 +63,14 @@ function showTopic(focus) {
   document.getElementById('example-text').textContent = activeTopic.example;
   document.getElementById('example-steps').replaceChildren(...activeTopic.steps.map(step => element('li', step)));
   example.open = false;
+  const explorer = explorers[activeTopic.id];
+  explore.hidden = !explorer;
+  exploreHost.replaceChildren();
+  if (explorer) {
+    document.getElementById('explore-intro').textContent = explorer.intro;
+    explorer.mount(exploreHost);
+    explore.open = true;
+  }
 
   if (!sessions.has(activeTopic.id)) sessions.set(activeTopic.id, createSession(activeTopic));
   renderExercise(sessions.get(activeTopic.id));

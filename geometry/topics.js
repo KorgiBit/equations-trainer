@@ -1,4 +1,4 @@
-import { circle, intersecting, quadrilateral, triangle, triangleLine } from './diagrams.js';
+import { circle, intersecting, parallelLines, quadrilateral, triangle, triangleLine } from './diagrams.js';
 
 const degrees = value => value + '°';
 const choose = (options, answer) => ({ options, answer });
@@ -37,6 +37,64 @@ function angles({ int, flip }) {
     task('Величины смежных углов заданы в градусах. Найди x.',
       intersecting({ angle: known % 2 ? 180 - 2 * base : 2 * base, rotation, known, labels: expressions }), number(base),
       'Приравняй сумму двух выражений к 180.', '2x + 3x + ' + offset + ' = 180, поэтому 5x = ' + 5 * base + ' и x = ' + base + '.'),
+  ];
+}
+
+const pairKinds = [
+  { name: 'соответственные', a: 0, b: 0, hint: 'Углы расположены одинаково относительно прямых и секущей.' },
+  { name: 'накрест лежащие', a: 3, b: 1, hint: 'Углы лежат между прямыми по разные стороны от секущей.' },
+  { name: 'односторонние', a: 3, b: 0, hint: 'Углы лежат между прямыми по одну сторону от секущей.' },
+];
+
+function parallel({ int, flip }) {
+  const x = int(38, 76);
+  const theta = flip ? 180 - x : x;
+  const sizeAt = position => position % 2 ? 180 - theta : theta;
+  const figure = (a, b, marked, tilt = 0) => parallelLines({ angle: theta, tilt, labels: { a, b }, marked });
+  const pairs = (a, b, kind) => figure({ [kind.a]: a }, { [kind.b]: b }, { a: [kind.a], b: [kind.b] });
+  const kind = pairKinds[int(0, 2)];
+  const checked = pairKinds[(pairKinds.indexOf(kind) + 1 + int(0, 1)) % 3];
+  const sum = checked.name === 'односторонние';
+  const given = checked.a % 2 ? int(105, 140) : int(40, 75);
+  const shift = int(4, 9) * (int(0, 1) ? 1 : -1);
+  const isParallel = !flip;
+  const expected = sum ? 180 - given : given;
+  const shown = isParallel ? expected : expected + shift;
+  const tilt = checked.name === 'соответственные' ? given - shown : checked.name === 'накрест лежащие' ? shown - given : 180 - given - shown;
+  const checkFigure = parallelLines({
+    angle: checked.a % 2 ? 180 - given : given, tilt, marked: { a: [checked.a], b: [checked.b] },
+    labels: { a: { [checked.a]: given + '°' }, b: { [checked.b]: shown + '°' } },
+  });
+  const k = int(2, 3);
+  const equal = int(15, 30);
+  const obtuse = int(105, 140);
+  const offset = obtuse - k * equal;
+  const left = k + 'x + ' + offset;
+  const right = (k === 2 ? '' : (k - 1)) + 'x + ' + (offset + equal);
+  return [
+    task('Прямые a и b параллельны. Найди угол со знаком вопроса. Эти углы называются соответственными.',
+      figure({ 0: sizeAt(0) + '°' }, { 0: '?' }, { a: [0], b: [0] }), number(sizeAt(0), '°'),
+      'Соответственные углы расположены одинаково относительно прямых a, b и секущей.',
+      'При параллельных прямых соответственные углы равны. Ответ: ' + degrees(sizeAt(0)) + '.'),
+    task('Прямые a и b параллельны. Найди угол со знаком вопроса. Эти углы называются накрест лежащими.',
+      figure({ 3: sizeAt(3) + '°' }, { 1: '?' }, { a: [3], b: [1] }), number(sizeAt(3), '°'),
+      'Накрест лежащие углы лежат между прямыми по разные стороны от секущей.',
+      'При параллельных прямых накрест лежащие углы равны. Ответ: ' + degrees(sizeAt(3)) + '.'),
+    task('Прямые a и b параллельны. Найди угол со знаком вопроса. Эти углы называются односторонними.',
+      figure({ 3: sizeAt(3) + '°' }, { 0: '?' }, { a: [3], b: [0] }), number(180 - sizeAt(3), '°'),
+      'Односторонние углы лежат между прямыми по одну сторону от секущей.',
+      'При параллельных прямых односторонние углы в сумме дают 180°. Поэтому 180° − ' + degrees(sizeAt(3)) + ' = ' + degrees(180 - sizeAt(3)) + '.'),
+    task('Как называется пара отмеченных углов α и β?', pairs('α', 'β', kind),
+      choose(pairKinds.map(item => item.name), kind.name),
+      'Посмотри, где лежат углы: между прямыми или снаружи, по одну сторону секущей или по разные.', kind.hint),
+    task('Параллельны ли прямые a и b?', checkFigure, choose(['Да', 'Нет'], isParallel ? 'Да' : 'Нет'),
+      sum ? 'Найди сумму односторонних углов.' : 'Сравни величины этих углов.',
+      (sum ? given + '° + ' + shown + '° = ' + (given + shown) + '°. ' + (isParallel ? 'Сумма равна 180°, поэтому прямые параллельны.' : 'Сумма не равна 180°, поэтому прямые не параллельны.')
+        : given + '° ' + (isParallel ? '=' : '≠') + ' ' + shown + '°. ' + (isParallel ? 'Углы равны, поэтому прямые параллельны.' : 'Углы не равны, поэтому прямые не параллельны.'))),
+    task('Прямые a и b параллельны. Накрест лежащие углы равны (' + left + ')° и (' + right + ')°. Найди x.',
+      parallelLines({ angle: 180 - obtuse, labels: { a: { 3: left + '°' }, b: { 1: right + '°' } }, marked: { a: [3], b: [1] } }), number(equal),
+      'Накрест лежащие углы при параллельных прямых равны. Составь уравнение.',
+      left + ' = ' + right + ', поэтому x = ' + equal + '.'),
   ];
 }
 
@@ -173,6 +231,13 @@ export const topics = [
     example: 'Две прямые пересекаются. Один из углов равен 68°. Найдём вертикальный и смежный с ним углы.',
     steps: ['Вертикальный угол лежит напротив данного и равен 68°.', 'У смежных углов общая сторона, а две другие образуют прямую.', 'Смежный угол равен 180° − 68° = 112°.'],
     generate: angles,
+  },
+  {
+    id: 'parallel', icon: '∥', title: 'Параллельные прямые',
+    description: 'Соответственные, накрест лежащие и односторонние углы.',
+    example: 'Прямые a и b параллельны, секущая образует с прямой a угол 65°. Найдём углы при прямой b.',
+    steps: ['Соответственный угол при прямой b равен 65°.', 'Накрест лежащий с углом 115° тоже равен 115°.', 'Односторонние углы в сумме дают 180°: 65° + 115° = 180°.'],
+    generate: parallel,
   },
   {
     id: 'triangles', icon: '△', title: 'Углы и стороны треугольника',

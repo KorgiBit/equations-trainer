@@ -17,7 +17,7 @@
     <div id="catalog">
       <p class="course-kicker">Практикум · 7 класс</p>
       <h1>Геометрия</h1>
-      <p class="hub-intro">Выбери тему. В каждой тренировке есть разбор и шесть заданий.</p>
+      <p class="hub-intro">Выбери тему. В каждой теме есть разбор, интерактивное исследование и шесть заданий.</p>
       <nav id="topics" class="topics" aria-label="Темы геометрии"></nav>
     </div>
     <section id="training" aria-labelledby="topic-title" hidden>
@@ -27,6 +27,11 @@
         <summary>Разбор примера</summary>
         <p id="example-text"></p>
         <ol id="example-steps"></ol>
+      </details>
+      <details class="explore" id="explore" open>
+        <summary>Исследуй</summary>
+        <p id="explore-intro"></p>
+        <div id="explore-host"></div>
       </details>
       <div id="exercise"></div>
       <button class="course-secondary new-set" id="new-set" type="button">Новый набор</button>
